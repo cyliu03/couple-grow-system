@@ -1,0 +1,55 @@
+<!--components/coupon-card/coupon-card.wxml-->
+<view class="coupon-card">
+  <!-- 券的显示区 -->
+  <view class="coupon-display" wx:if="{{!showPreview}}">
+    <view class="coupon-item" wx:for="{{coupons}}" wx:key="id">
+      <view class="coupon-item__content" bindtap="viewCoupon" data-coupon="{{item}}">
+        <view class="coupon-item__left">
+          <text class="coupon-item__icon">{{item.icon}}</text>
+          <view class="coupon-item__info">
+            <text class="coupon-item__name">{{item.name}}</text>
+            <text class="coupon-item__code">NO.{{item.code}}</text>
+          </view>
+        </view>
+        <view class="coupon-item__right">
+          <text class="coupon-item__status">{{item.used ? '已使用' : '未使用'}}</text>
+          <text class="coupon-item__date">{{item.date}}</text>
+        </view>
+      </view>
+      <view class="coupon-item__actions" wx:if="{{!item.used}}">
+        <button class="coupon-item__btn" catchtap="generateCouponImage" data-coupon="{{item}}">
+          <text>生成券图片</text>
+        </button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{coupons.length === 0}}">
+      <text class="empty-state__emoji">🎫</text>
+      <text class="empty-state__text">还没有兑换券哦~</text>
+    </view>
+  </view>
+
+  <!-- 券图片预览 -->
+  <view class="coupon-preview" wx:if="{{showPreview}}">
+    <view class="coupon-preview__header">
+      <text class="coupon-preview__close" bindtap="closePreview">✕</text>
+    </view>
+
+    <!-- 券的图片 -->
+    <canvas
+      type="2d"
+      id="couponCanvas"
+      class="coupon-canvas"
+      style="width: 600rpx; height: 900rpx;">
+    </canvas>
+
+    <view class="coupon-preview__actions">
+      <button class="btn--sticker pink" catchtap="saveCouponToAlbum">
+        <text>💾 保存到相册</text>
+      </button>
+      <button class="btn--sticker" catchtap="closePreview">
+        <text>关闭</text>
+      </button>
+    </view>
+  </view>
+</view>

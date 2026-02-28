@@ -1,0 +1,533 @@
+/* pages/home/home.wxss */
+/**
+ * 噜噜成长中心 - 首页样式
+ * 设计风格：手绘贴纸风，BEM命名规范
+ */
+
+/* ==================== 页面容器 ==================== */
+.home {
+  min-height: 100vh;
+  padding: var(--space-lg) var(--space-md);
+  padding-bottom: 120rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== 顶部情侣信息区 ==================== */
+.home__couple-section {
+  margin-bottom: var(--space-xl);
+}
+
+/* 情侣头像容器 */
+.couple-avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-lg);
+  position: relative;
+}
+
+/* 单个头像项 */
+.couple-avatars__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.couple-avatars__item--left {
+  margin-right: -20rpx;
+}
+
+.couple-avatars__item--right {
+  margin-left: -20rpx;
+}
+
+/* 水豚头像样式（圆形贴纸效果） */
+.capybara-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4A574 0%, #C29B70 100%);
+  border: 4rpx solid var(--color-capybara-brown);
+  box-shadow: var(--shadow-sticker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 不规则圆形边缘（模拟手绘效果） */
+.capybara-avatar--left {
+  border-radius: 50% 48% 52% 50%;
+}
+
+.capybara-avatar--right {
+  border-radius: 48% 50% 50% 52%;
+}
+
+/* 头像上的Emoji */
+.capybara-avatar__emoji {
+  font-size: 56rpx;
+  filter: drop-shadow(0 2rpx 4rpx rgba(74, 55, 40, 0.2));
+}
+
+/* 情侣名字 */
+.couple-avatars__name {
+  margin-top: var(--space-sm);
+  font-size: 24rpx;
+  color: var(--color-coffee-medium);
+  font-weight: 500;
+}
+
+/* 中间爱心连接 */
+.couple-avatars__heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.couple-avatars__heart-icon {
+  font-size: 48rpx;
+  filter: drop-shadow(0 2rpx 8rpx rgba(244, 181, 161, 0.4));
+}
+
+/* 恋爱天数卡片 */
+.love-days {
+  text-align: center;
+  background: linear-gradient(135deg, #FDFBF7 0%, #F9F3EB 100%);
+  padding: var(--space-lg) var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片装饰纹理 */
+.love-days::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 200rpx;
+  height: 200rpx;
+  background: radial-gradient(circle, rgba(244, 181, 161, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.love-days__label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--color-coffee-light);
+  margin-bottom: var(--space-xs);
+}
+
+.love-days__number-wrapper {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: var(--space-sm) 0;
+}
+
+.love-days__number {
+  font-size: 88rpx;
+  font-weight: 700;
+  color: var(--color-gentle-pink);
+  text-shadow: 2rpx 2rpx 0 rgba(244, 181, 161, 0.3);
+  line-height: 1;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.love-days__unit {
+  font-size: 32rpx;
+  color: var(--color-coffee-medium);
+  margin-left: var(--space-xs);
+}
+
+.love-days__caption {
+  display: block;
+  font-size: 22rpx;
+  color: var(--color-coffee-light);
+  font-style: italic;
+}
+
+/* ==================== 今日心情/状态区 ==================== */
+.home__mood-section {
+  margin-bottom: var(--space-xl);
+}
+
+/* 章节标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-sm);
+}
+
+.section-title__text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-coffee-dark);
+  margin-right: var(--space-xs);
+}
+
+.section-title__emoji {
+  font-size: 32rpx;
+}
+
+/* 心情卡片 */
+.mood-card {
+  background: linear-gradient(135deg, #FFF9F5 0%, #FDFBF7 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 心情卡片头部 */
+.mood-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+}
+
+/* 日期显示 */
+.mood-card__date {
+  display: flex;
+  align-items: baseline;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(194, 155, 112, 0.1);
+  border-radius: var(--radius-small);
+  border: 2rpx dashed var(--color-capybara-brown);
+}
+
+.mood-card__day {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: var(--color-capybara-brown);
+  line-height: 1;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.mood-card__month {
+  font-size: 24rpx;
+  color: var(--color-coffee-medium);
+  margin-left: var(--space-xs);
+}
+
+/* 心情选择器 */
+.mood-selector {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.mood-item {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid var(--color-capybara-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(194, 155, 112, 0.15);
+}
+
+.mood-item:active {
+  transform: scale(0.9);
+}
+
+/* 选中状态 */
+.mood-item--active {
+  background: var(--color-gentle-pink);
+  border-color: var(--color-gentle-pink);
+  box-shadow: 0 4rpx 12rpx rgba(244, 181, 161, 0.4);
+  transform: scale(1.1);
+}
+
+.mood-item__emoji {
+  font-size: 36rpx;
+}
+
+/* 今日一言 */
+.mood-card__quote {
+  background: rgba(142, 172, 101, 0.08);
+  border-left: 4rpx solid var(--color-nature-green);
+  padding: var(--space-md);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  margin-bottom: var(--space-sm);
+}
+
+.mood-card__quote-text {
+  display: block;
+  font-size: 26rpx;
+  color: var(--color-coffee-medium);
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: var(--space-xs);
+}
+
+.mood-card__quote-author {
+  display: block;
+  font-size: 22rpx;
+  color: var(--color-coffee-light);
+  text-align: right;
+}
+
+/* 卡片装饰元素 */
+.mood-card__decoration {
+  position: absolute;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  opacity: 0.6;
+}
+
+.mood-card__deco-emoji {
+  font-size: 64rpx;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.1));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+/* ==================== 打卡进度区 ==================== */
+.home__progress-section {
+  margin-bottom: var(--space-xl);
+}
+
+/* 进度卡片 */
+.progress-card {
+  background: linear-gradient(135deg, #F9F3EB 0%, #FDFBF7 100%);
+}
+
+/* 总体进度 */
+.progress-overview {
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 2rpx dashed rgba(194, 155, 112, 0.3);
+}
+
+.progress-overview__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.progress-overview__text {
+  font-size: 28rpx;
+  color: var(--color-coffee-medium);
+}
+
+.progress-overview__count {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-capybara-brown);
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+/* 进度条 */
+.progress-bar {
+  width: 100%;
+  height: 24rpx;
+  background: rgba(194, 155, 112, 0.2);
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 2rpx solid rgba(194, 155, 112, 0.3);
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-capybara-brown) 0%, var(--color-gentle-pink) 100%);
+  border-radius: 12rpx;
+  transition: width 0.6s ease;
+  position: relative;
+}
+
+/* 进度条动画效果 */
+.progress-bar__fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 分类进度 */
+.progress-categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.progress-item__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.progress-item__icon {
+  font-size: 28rpx;
+}
+
+.progress-item__name {
+  font-size: 24rpx;
+  color: var(--color-coffee-medium);
+}
+
+.progress-item__bar {
+  width: 100%;
+  height: 16rpx;
+  background: rgba(194, 155, 112, 0.15);
+  border-radius: 8rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(194, 155, 112, 0.2);
+}
+
+.progress-item__fill {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.6s ease;
+}
+
+.progress-item__fill--green {
+  background: linear-gradient(90deg, #8EAC65 0%, #A5BD7D 100%);
+}
+
+.progress-item__fill--pink {
+  background: linear-gradient(90deg, #F4B5A1 0%, #F9C9B8 100%);
+}
+
+/* 快速打卡按钮 */
+.progress-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.btn__arrow {
+  margin-left: var(--space-xs);
+  font-size: 32rpx;
+}
+
+/* ==================== 积分展示区 ==================== */
+.home__points-section {
+  margin-bottom: var(--space-xl);
+}
+
+.points-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF3D6 100%);
+  border-color: #E8D5A8;
+}
+
+.points-card__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.points-card__icon {
+  font-size: 64rpx;
+  filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.1));
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.points-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.points-card__label {
+  font-size: 24rpx;
+  color: var(--color-coffee-light);
+}
+
+.points-card__number {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #F5A623;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.points-card__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(245, 166, 35, 0.1);
+  border-radius: var(--radius-small);
+  border: 2rpx dashed #F5A623;
+}
+
+.points-card__action {
+  font-size: 26rpx;
+  color: #F5A623;
+  font-weight: 500;
+}
+
+.points-card__arrow {
+  font-size: 28rpx;
+  color: #F5A623;
+}
+
+/* ==================== 底部装饰 ==================== */
+.home__footer {
+  text-align: center;
+  padding: var(--space-lg) 0;
+}
+
+.home__footer-text {
+  font-size: 22rpx;
+  color: var(--color-coffee-light);
+  font-style: italic;
+}
+
+/* ==================== 响应式调整 ==================== */
+/* 小屏幕适配 */
+@media (max-width: 320px) {
+  .love-days__number {
+    font-size: 72rpx;
+  }
+
+  .mood-item {
+    width: 64rpx;
+    height: 64rpx;
+  }
+
+  .mood-item__emoji {
+    font-size: 32rpx;
+  }
+}

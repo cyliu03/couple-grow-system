@@ -1,0 +1,42 @@
+<!--components/capybara-icon/capybara-icon.wxml-->
+<!--
+  纯CSS绘制的水豚图标组件
+  无需图片素材，使用CSS几何图形绘制可爱的水豚形象
+-->
+<view class="capybara-icon capybara-icon--{{size}} capybara-icon--{{variant}}">
+  <!-- 水豚身体 -->
+  <view class="capybara-icon__body">
+    <!-- 头部 -->
+    <view class="capybara-icon__head">
+      <!-- 左耳 -->
+      <view class="capybara-icon__ear capybara-icon__ear--left"></view>
+      <!-- 右耳 -->
+      <view class="capybara-icon__ear capybara-icon__ear--right"></view>
+      <!-- 眼睛 -->
+      <view class="capybara-icon__eyes">
+        <view class="capybara-icon__eye capybara-icon__eye--left"></view>
+        <view class="capybara-icon__eye capybara-icon__eye--right"></view>
+      </view>
+      <!-- 鼻子 -->
+      <view class="capybara-icon__nose"></view>
+      <!-- 嘴巴 -->
+      <view class="capybara-icon__mouth"></view>
+    </view>
+
+    <!-- 身体 -->
+    <view class="capybara-icon__body-main"></view>
+
+    <!-- 前腿 -->
+    <view class="capybara-icon__leg capybara-icon__leg--front-left"></view>
+    <view class="capybara-icon__leg capybara-icon__leg--front-right"></view>
+
+    <!-- 后腿 -->
+    <view class="capybara-icon__leg capybara-icon__leg--back-left"></view>
+    <view class="capybara-icon__leg capybara-icon__leg--back-right"></view>
+  </view>
+
+  <!-- 头顶装饰（可选） -->
+  <view class="capybara-icon__decoration" wx:if="{{hasDecoration}}">
+    <text class="capybara-icon__deco-emoji">{{decorationEmoji}}</text>
+  </view>
+</view>

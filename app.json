@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/checkin/checkin",
+    "pages/trees/trees",
+    "pages/store/store"
+  ],
+  "tabBar": {
+    "color": "#C29B70",
+    "selectedColor": "#8EAC65",
+    "backgroundColor": "#FDFBF7",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "噜噜之家",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/checkin/checkin",
+        "text": "打卡日常",
+        "iconPath": "images/tab_checkin.png",
+        "selectedIconPath": "images/tab_checkin_active.png"
+      },
+      {
+        "pagePath": "pages/trees/trees",
+        "text": "成长树",
+        "iconPath": "images/tab_tree.png",
+        "selectedIconPath": "images/tab_tree_active.png"
+      },
+      {
+        "pagePath": "pages/store/store",
+        "text": "噜噜商城",
+        "iconPath": "images/tab_store.png",
+        "selectedIconPath": "images/tab_store_active.png"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FDFBF7",
+    "navigationBarTitleText": "噜噜成长中心",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FDFBF7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

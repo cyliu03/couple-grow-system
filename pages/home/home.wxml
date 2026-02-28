@@ -1,0 +1,220 @@
+<!--pages/home/home.wxml-->
+<!--
+  噜噜成长中心 - 首页
+  设计风格：手绘贴纸风，展示情侣信息、今日状态和打卡进度
+-->
+<view class="home page__bg--texture">
+
+  <!-- ==================== 顶部情侣信息区 ==================== -->
+  <view class="home__couple-section">
+    <!-- 情侣头像容器（两只贴在一起的水豚） -->
+    <view class="couple-avatars">
+      <!-- 左侧水豚头像 -->
+      <view class="couple-avatars__item couple-avatars__item--left">
+        <!-- TODO: 替换为水豚素材图片 -->
+        <view class="capybara-avatar capybara-avatar--left">
+          <text class="capybara-avatar__emoji">🍊</text>
+        </view>
+        <text class="couple-avatars__name">噜噜A</text>
+      </view>
+
+      <!-- 中间爱心连接 -->
+      <view class="couple-avatars__heart">
+        <text class="couple-avatars__heart-icon">❤️</text>
+      </view>
+
+      <!-- 右侧水豚头像 -->
+      <view class="couple-avatars__item couple-avatars__item--right">
+        <!-- TODO: 替换为水豚素材图片 -->
+        <view class="capybara-avatar capybara-avatar--right">
+          <text class="capybara-avatar__emoji">🍋</text>
+        </view>
+        <text class="couple-avatars__name">噜噜B</text>
+      </view>
+    </view>
+
+    <!-- 恋爱天数展示 -->
+    <view class="love-days sticker-card sticker-card--handdrawn">
+      <text class="love-days__label">我们已经相爱</text>
+      <view class="love-days__number-wrapper">
+        <text class="love-days__number">{{loveDays}}</text>
+        <text class="love-days__unit">天</text>
+      </view>
+      <text class="love-days__caption">每一天都是甜甜的~</text>
+    </view>
+  </view>
+
+  <!-- ==================== 今日心情/状态区 ==================== -->
+  <view class="home__mood-section">
+    <view class="section-title">
+      <text class="section-title__text">今日噜噜状态</text>
+      <text class="section-title__emoji">✨</text>
+    </view>
+
+    <!-- 手账贴纸风格的状态卡片 -->
+    <view class="mood-card sticker-card sticker-card--handdrawn">
+      <view class="mood-card__header">
+        <!-- 日期显示 -->
+        <view class="mood-card__date">
+          <text class="mood-card__day">{{todayDate.day}}</text>
+          <text class="mood-card__month">{{todayDate.month}}月</text>
+        </view>
+
+        <!-- 心情选择器 -->
+        <view class="mood-selector">
+          <view
+            class="mood-item {{currentMood === 'happy' ? 'mood-item--active' : ''}}"
+            bindtap="selectMood"
+            data-mood="happy">
+            <text class="mood-item__emoji">😊</text>
+          </view>
+          <view
+            class="mood-item {{currentMood === 'excited' ? 'mood-item--active' : ''}}"
+            bindtap="selectMood"
+            data-mood="excited">
+            <text class="mood-item__emoji">🥰</text>
+          </view>
+          <view
+            class="mood-item {{currentMood === 'chill' ? 'mood-item--active' : ''}}"
+            bindtap="selectMood"
+            data-mood="chill">
+            <text class="mood-item__emoji">😌</text>
+          </view>
+          <view
+            class="mood-item {{currentMood === 'tired' ? 'mood-item--active' : ''}}"
+            bindtap="selectMood"
+            data-mood="tired">
+            <text class="mood-item__emoji">😴</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 今日一言/碎碎念 -->
+      <view class="mood-card__quote">
+        <text class="mood-card__quote-text">"{{todayQuote}}"</text>
+        <text class="mood-card__quote-author">—— 噜噜语录</text>
+      </view>
+
+      <!-- 装饰性元素：水豚顶着橘子 -->
+      <view class="mood-card__decoration">
+        <!-- TODO: 替换为水豚顶着橘子的手绘素材 -->
+        <text class="mood-card__deco-emoji">🦥🍊</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 打卡进度区 ==================== -->
+  <view class="home__progress-section">
+    <view class="section-title">
+      <text class="section-title__text">今日打卡进度</text>
+      <text class="section-title__emoji">📋</text>
+    </view>
+
+    <!-- 进度卡片 -->
+    <view class="progress-card sticker-card sticker-card--handdrawn">
+      <!-- 总体进度条 -->
+      <view class="progress-overview">
+        <view class="progress-overview__info">
+          <text class="progress-overview__text">今日完成</text>
+          <text class="progress-overview__count">{{completedTasks}}/{{totalTasks}}</text>
+        </view>
+        <view class="progress-bar">
+          <view
+            class="progress-bar__fill"
+            style="width: {{progressPercent}}%">
+          </view>
+        </view>
+      </view>
+
+      <!-- 分类打卡进度 -->
+      <view class="progress-categories">
+        <!-- 学习进度 -->
+        <view class="progress-item">
+          <view class="progress-item__header">
+            <text class="progress-item__icon">📚</text>
+            <text class="progress-item__name">学习</text>
+          </view>
+          <view class="progress-item__bar">
+            <view
+              class="progress-item__fill progress-item__fill--green"
+              style="width: {{categoryProgress.study}}%">
+            </view>
+          </view>
+        </view>
+
+        <!-- 生活进度 -->
+        <view class="progress-item">
+          <view class="progress-item__header">
+            <text class="progress-item__icon">🏠</text>
+            <text class="progress-item__name">生活</text>
+          </view>
+          <view class="progress-item__bar">
+            <view
+              class="progress-item__fill progress-item__fill--green"
+              style="width: {{categoryProgress.life}}%">
+            </view>
+          </view>
+        </view>
+
+        <!-- 情感进度 -->
+        <view class="progress-item">
+          <view class="progress-item__header">
+            <text class="progress-item__icon">❤️</text>
+            <text class="progress-item__name">情感</text>
+          </view>
+          <view class="progress-item__bar">
+            <view
+              class="progress-item__fill progress-item__fill--pink"
+              style="width: {{categoryProgress.love}}%">
+            </view>
+          </view>
+        </view>
+
+        <!-- 减肥进度 -->
+        <view class="progress-item">
+          <view class="progress-item__header">
+            <text class="progress-item__icon">🏃</text>
+            <text class="progress-item__name">运动</text>
+          </view>
+          <view class="progress-item__bar">
+            <view
+              class="progress-item__fill progress-item__fill--green"
+              style="width: {{categoryProgress.fitness}}%">
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 快速打卡按钮 -->
+      <view class="progress-actions">
+        <button class="btn--sticker green" bindtap="goToCheckin">
+          <text>去打卡</text>
+          <text class="btn__arrow">→</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 积分展示区 ==================== -->
+  <view class="home__points-section">
+    <view class="points-card sticker-card sticker-card--handdrawn">
+      <view class="points-card__left">
+        <text class="points-card__icon">🍊</text>
+        <view class="points-card__info">
+          <text class="points-card__label">当前积分</text>
+          <text class="points-card__number">{{totalPoints}}</text>
+        </view>
+      </view>
+      <view class="points-card__right" bindtap="goToStore">
+        <text class="points-card__action">去兑换</text>
+        <text class="points-card__arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ==================== 底部装饰 ==================== -->
+  <view class="home__footer">
+    <text class="home__footer-text">Made with 🧡 by 噜噜成长中心</text>
+  </view>
+
+</view>

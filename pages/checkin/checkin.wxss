@@ -1,0 +1,461 @@
+/* pages/checkin/checkin.wxss */
+.checkin {
+  min-height: 100vh;
+  padding: var(--space-lg);
+  padding-bottom: 160rpx;
+}
+
+.checkin__header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+/* 分类Tab */
+.category-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.category-tab {
+  flex: 1;
+  min-width: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-md) var(--space-sm);
+  background: rgba(194, 155, 112, 0.1);
+  border: 2rpx solid var(--color-capybara-brown);
+  border-radius: var(--radius-sticker);
+  transition: all 0.3s ease;
+}
+
+.category-tab:active {
+  transform: scale(0.95);
+}
+
+.category-tab--active {
+  background: var(--color-nature-green);
+  border-color: var(--color-nature-green);
+  color: white;
+}
+
+.category-tab__icon {
+  font-size: 36rpx;
+  margin-bottom: var(--space-xs);
+}
+
+.category-tab__text {
+  font-size: 24rpx;
+  color: var(--color-coffee-medium);
+}
+
+.category-tab--active .category-tab__text {
+  color: white;
+}
+
+/* 打卡卡片 */
+.checkin-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.checkin-card {
+  background: linear-gradient(135deg, #FFF9F5 0%, #FDFBF7 100%);
+}
+
+.checkin-card--done {
+  opacity: 0.6;
+}
+
+.checkin-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.checkin-card__icon {
+  font-size: 48rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(194, 155, 112, 0.1);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.checkin-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+}
+
+.checkin-card__title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-coffee-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkin-card__desc {
+  font-size: 24rpx;
+  color: var(--color-coffee-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkin-card__status {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-small);
+  font-size: 22rpx;
+  background: rgba(194, 155, 112, 0.2);
+  color: var(--color-coffee-medium);
+  flex-shrink: 0;
+}
+
+.checkin-card__status--done {
+  background: var(--color-nature-green);
+  color: white;
+}
+
+.checkin-card__footer {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 2rpx dashed rgba(194, 155, 112, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkin-card__points {
+  font-size: 24rpx;
+  color: var(--color-nature-green);
+  font-weight: 500;
+}
+
+.checkin-card__tap {
+  font-size: 22rpx;
+  color: var(--color-capybara-brown);
+}
+
+/* 打卡成功弹窗 */
+.success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.success-modal__content {
+  width: 80%;
+  max-width: 500rpx;
+  padding: var(--space-xl);
+  background: linear-gradient(135deg, #FFF9F5 0%, #FDFBF7 100%);
+  border: 3rpx solid var(--color-capybara-brown);
+  border-radius: var(--radius-sticker);
+  text-align: center;
+  position: relative;
+  animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-modal__emoji {
+  display: block;
+  font-size: 120rpx;
+  margin-bottom: var(--space-md);
+  animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20rpx); }
+}
+
+.success-modal__title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-coffee-dark);
+  margin-bottom: var(--space-md);
+}
+
+.success-modal__points {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--color-nature-green);
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.success-modal__decoration {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.success-modal__bubble {
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  font-size: 40rpx;
+  animation: float 3s ease-in-out infinite;
+}
+
+.success-modal__sparkle {
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  font-size: 32rpx;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-20rpx) scale(1.2);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3) rotate(180deg);
+  }
+}
+
+/* 添加自定义任务按钮区域 */
+.add-custom-task-section {
+  margin-bottom: var(--space-lg);
+}
+
+/* 自定义任务弹窗 */
+.custom-task-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.custom-task-modal__content {
+  width: 85%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  background: linear-gradient(135deg, #FFF9F5 0%, #FDFBF7 100%);
+  border: 3rpx solid var(--color-capybara-brown);
+  border-radius: var(--radius-sticker);
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.custom-task-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg);
+  border-bottom: 2rpx dashed rgba(194, 155, 112, 0.3);
+}
+
+.custom-task-modal__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-coffee-dark);
+}
+
+.custom-task-modal__close {
+  font-size: 36rpx;
+  color: var(--color-coffee-light);
+  padding: var(--space-xs);
+}
+
+.custom-task-modal__body {
+  padding: var(--space-lg);
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* 表单样式 */
+.form-item {
+  margin-bottom: var(--space-md);
+}
+
+.form-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--color-coffee-medium);
+  margin-bottom: var(--space-sm);
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 var(--space-md);
+  background: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid var(--color-capybara-brown);
+  border-radius: var(--radius-small);
+  font-size: 26rpx;
+  color: var(--color-coffee-dark);
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: var(--space-md);
+  background: rgba(255, 255, 255, 0.8);
+  border: 2rpx solid var(--color-capybara-brown);
+  border-radius: var(--radius-small);
+  font-size: 26rpx;
+  color: var(--color-coffee-dark);
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+/* 分类选择器 */
+.form-category-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.category-chip {
+  padding: var(--space-xs) var(--space-md);
+  background: rgba(194, 155, 112, 0.1);
+  border: 2rpx solid var(--color-capybara-brown);
+  border-radius: var(--radius-small);
+  font-size: 24rpx;
+  color: var(--color-coffee-medium);
+  transition: all 0.3s ease;
+}
+
+.category-chip:active {
+  transform: scale(0.95);
+}
+
+.category-chip--active {
+  background: var(--color-nature-green);
+  border-color: var(--color-nature-green);
+  color: white;
+}
+
+/* 图标选择器 */
+.icon-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.icon-option {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(194, 155, 112, 0.1);
+  border: 2rpx solid var(--color-capybara-brown);
+  border-radius: var(--radius-small);
+  font-size: 40rpx;
+  transition: all 0.3s ease;
+}
+
+.icon-option:active {
+  transform: scale(0.9);
+}
+
+.icon-option--selected {
+  background: var(--color-nature-green);
+  border-color: var(--color-nature-green);
+}
+
+/* 弹窗底部 - 按钮居中 */
+.custom-task-modal__footer {
+  padding: var(--space-lg);
+  border-top: 2rpx dashed rgba(194, 155, 112, 0.3);
+  display: flex;
+  justify-content: center;
+}
+
+/* 删除按钮 */
+.checkin-card__delete {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 181, 161, 0.15);
+  border-radius: 50%;
+  font-size: 24rpx;
+  color: var(--color-gentle-pink);
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.checkin-card__delete:active {
+  background: rgba(244, 181, 161, 0.4);
+  transform: scale(0.9);
+}
+
+.checkin-card {
+  position: relative;
+}
+

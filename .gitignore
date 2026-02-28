@@ -1,0 +1,50 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# WeChat developer tools specific
+.userdata
+.projectId
+.devtools
+logs/
+tmp/
+temp/
+
+# Private configuration
+project.private.config.json
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build artifacts
+dist/
+build/
+.miniprogram/
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Cloud function dependencies
+cloudfunctions/*/node_modules/
+cloudfunctions/*/package-lock.json
+
+# Claude Code
+.claude/

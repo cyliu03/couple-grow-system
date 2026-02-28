@@ -1,0 +1,195 @@
+<!--pages/checkin/checkin.wxml-->
+<view class="checkin page__bg--texture">
+  <view class="checkin__header">
+    <text class="text--title">打卡日常 📝</text>
+  </view>
+
+  <!-- 每日打卡 -->
+  <view class="daily-checkin">
+    <!-- 分类Tab -->
+    <view class="category-tabs">
+      <view
+        class="category-tab {{currentCategory === 'study' ? 'category-tab--active' : ''}}"
+        bindtap="switchCategory"
+        data-category="study">
+        <text class="category-tab__icon">📚</text>
+        <text class="category-tab__text">学习</text>
+      </view>
+      <view
+        class="category-tab {{currentCategory === 'life' ? 'category-tab--active' : ''}}"
+        bindtap="switchCategory"
+        data-category="life">
+        <text class="category-tab__icon">🏠</text>
+        <text class="category-tab__text">生活</text>
+      </view>
+      <view
+        class="category-tab {{currentCategory === 'love' ? 'category-tab--active' : ''}}"
+        bindtap="switchCategory"
+        data-category="love">
+        <text class="category-tab__icon">❤️</text>
+        <text class="category-tab__text">情感</text>
+      </view>
+      <view
+        class="category-tab {{currentCategory === 'fitness' ? 'category-tab--active' : ''}}"
+        bindtap="switchCategory"
+        data-category="fitness">
+        <text class="category-tab__icon">🏃</text>
+        <text class="category-tab__text">运动</text>
+      </view>
+    </view>
+
+    <!-- 添加自定义任务按钮 -->
+    <view class="add-custom-task-section">
+      <button class="btn--sticker green" bindtap="showCustomTaskModal">
+        <text>+ 添加自定义任务</text>
+      </button>
+    </view>
+
+    <!-- 每日打卡卡片列表 -->
+    <view class="checkin-cards">
+      <view
+        class="checkin-card sticker-card sticker-card--handdrawn {{item.completed ? 'checkin-card--done' : ''}}"
+        wx:for="{{checkinItems}}"
+        wx:key="id"
+        bindtap="showCheckinForm"
+        data-item="{{item}}">
+        <!-- 删除按钮（仅自定义任务且未完成时显示） -->
+        <view class="checkin-card__delete"
+              wx:if="{{item.isCustom && !item.completed}}"
+              catchtap="deleteCustomTask"
+              data-id="{{item.id}}">
+          <text>🗑️</text>
+        </view>
+
+        <view class="checkin-card__header">
+          <text class="checkin-card__icon">{{item.icon}}</text>
+          <view class="checkin-card__info">
+            <text class="checkin-card__title">{{item.title}}</text>
+            <text class="checkin-card__desc">{{item.description}}</text>
+          </view>
+          <view class="checkin-card__status {{item.completed ? 'checkin-card__status--done' : ''}}">
+            <text>{{item.completed ? '已完成' : '待打卡'}}</text>
+          </view>
+        </view>
+        <view class="checkin-card__footer" wx:if="{{!item.completed}}">
+          <view class="checkin-card__points">
+            <text>+{{item.points}} 积分</text>
+          </view>
+          <text class="checkin-card__tap">点击打卡 →</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 打卡成功弹窗 -->
+<view class="success-modal" wx:if="{{showSuccessModal}}" bindtap="closeSuccessModal">
+  <view class="success-modal__content" catchtap="stopPropagation">
+    <text class="success-modal__emoji">🦥🍊</text>
+    <text class="success-modal__title">打卡成功！</text>
+    <text class="success-modal__points">积分 +{{earnedPoints}}</text>
+    <view class="success-modal__decoration">
+      <text class="success-modal__bubble">🫧</text>
+      <text class="success-modal__sparkle">✨</text>
+    </view>
+  </view>
+</view>
+
+<!-- 添加自定义任务弹窗 -->
+<view class="custom-task-modal" wx:if="{{showCustomTaskModal}}" bindtap="hideCustomTaskModal">
+  <view class="custom-task-modal__content" catchtap="stopPropagation">
+    <view class="custom-task-modal__header">
+      <text class="custom-task-modal__title">添加自定义打卡任务</text>
+      <text class="custom-task-modal__close" bindtap="hideCustomTaskModal">✕</text>
+    </view>
+
+    <view class="custom-task-modal__body">
+      <!-- 任务内容 -->
+      <view class="form-item">
+        <text class="form-label">任务内容</text>
+        <input
+          class="form-input"
+          placeholder="例如：写论文、去公园玩、学做饭..."
+          placeholder-style="color: #A08975; font-size: 26rpx;"
+          value="{{newCustomTask.title}}"
+          bindinput="onCustomTitleInput"
+          maxlength="50"/>
+      </view>
+
+      <!-- 分类选择 -->
+      <view class="form-item">
+        <text class="form-label">选择分类</text>
+        <view class="form-category-selector">
+          <view
+            class="category-chip {{newCustomTask.category === 'study' ? 'category-chip--active' : ''}}"
+            bindtap="selectCustomCategory"
+            data-category="study">
+            📚 学习
+          </view>
+          <view
+            class="category-chip {{newCustomTask.category === 'life' ? 'category-chip--active' : ''}}"
+            bindtap="selectCustomCategory"
+            data-category="life">
+            🏠 生活
+          </view>
+          <view
+            class="category-chip {{newCustomTask.category === 'love' ? 'category-chip--active' : ''}}"
+            bindtap="selectCustomCategory"
+            data-category="love">
+            ❤️ 情感
+          </view>
+          <view
+            class="category-chip {{newCustomTask.category === 'fitness' ? 'category-chip--active' : ''}}"
+            bindtap="selectCustomCategory"
+            data-category="fitness">
+            🏃 运动
+          </view>
+        </view>
+      </view>
+
+      <!-- 积分奖励 -->
+      <view class="form-item">
+        <text class="form-label">积分奖励</text>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="设置积分（1-100）"
+          placeholder-style="color: #A08975; font-size: 26rpx;"
+          value="{{newCustomTask.points}}"
+          bindinput="onCustomPointsInput"/>
+      </view>
+
+      <!-- 备注 -->
+      <view class="form-item">
+        <text class="form-label">备注（可选）</text>
+        <textarea
+          class="form-textarea"
+          placeholder="记录一下心情或碎碎念..."
+          value="{{newCustomTask.description}}"
+          bindinput="onCustomDescInput"
+          maxlength="100"/>
+      </view>
+
+      <!-- 图标选择 -->
+      <view class="form-item">
+        <text class="form-label">选择图标</text>
+        <view class="icon-selector">
+          <view
+            class="icon-option {{newCustomTask.icon === item ? 'icon-option--selected' : ''}}"
+            wx:for="{{categoryIcons[currentCategory]}}"
+            wx:key="*this"
+            bindtap="selectCustomIcon"
+            data-icon="{{item}}">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="custom-task-modal__footer">
+      <button class="btn--sticker green" bindtap="addCustomTask">
+        <text>确认添加</text>
+      </button>
+    </view>
+  </view>
+</view>

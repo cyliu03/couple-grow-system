@@ -1,0 +1,190 @@
+<!--pages/trees/trees.wxml-->
+<view class="trees page__bg--texture">
+  <view class="trees__header">
+    <text class="text--title">我们的成长树 🌳</text>
+  </view>
+
+  <!-- 树类型切换 -->
+  <view class="tree-switch">
+    <view
+      class="tree-switch__item {{currentTree === 'emotion' ? 'tree-switch__item--active' : ''}}"
+      bindtap="switchTree"
+      data-tree="emotion">
+      <text class="tree-switch__icon">🌸</text>
+      <text class="tree-switch__text">情感树</text>
+      <text class="tree-switch__count">{{emotionUnlocked}}/{{emotionTotal}}</text>
+    </view>
+    <view
+      class="tree-switch__item {{currentTree === 'tech' ? 'tree-switch__item--active' : ''}}"
+      bindtap="switchTree"
+      data-tree="tech">
+      <text class="tree-switch__icon">🌳</text>
+      <text class="tree-switch__text">科技树</text>
+      <text class="tree-switch__count">{{techUnlocked}}/{{techTotal}}</text>
+    </view>
+  </view>
+
+  <!-- 添加任务按钮 -->
+  <view class="add-task-section">
+    <button class="btn--sticker {{currentTree === 'emotion' ? 'pink' : 'green'}}" bindtap="showAddTaskModal">
+      <text>+ 添加{{currentTree === 'emotion' ? '情感' : '成长'}}任务</text>
+    </button>
+  </view>
+
+  <!-- 树图展示区 -->
+  <view class="tree-display">
+    <!-- 情感树 -->
+    <view class="emotion-tree" wx:if="{{currentTree === 'emotion'}}">
+      <view class="tree-visual">
+        <text class="tree-visual__emoji">🌸</text>
+        <text class="tree-visual__label">一起走过的点点滴滴</text>
+      </view>
+      <view class="tree-nodes">
+        <view
+          class="tree-node sticker-card {{item.completed ? 'tree-node--completed' : ''}}"
+          wx:for="{{emotionNodes}}"
+          wx:key="id"
+          bindtap="toggleTreeNode"
+          data-node="{{item}}"
+          data-type="emotion">
+          <view class="tree-node__checkbox">
+            <text>{{item.completed ? '✓' : ''}}</text>
+          </view>
+          <view class="tree-node__icon">{{item.icon}}</view>
+          <view class="tree-node__info">
+            <text class="tree-node__title">{{item.title}}</text>
+            <text class="tree-node__desc">{{item.description}}</text>
+            <text class="tree-node__date" wx:if="{{item.completedDate}}">完成于 {{item.completedDate}}</text>
+          </view>
+          <view class="tree-node__points" wx:if="{{!item.completed}}">
+            <text>+{{item.points}}</text>
+          </view>
+          <view class="tree-node__delete" wx:if="{{item.isCustom && !item.completed}}" catchtap="deleteTreeNode" data-id="{{item.id}}" data-type="emotion">
+            <text>🗑️</text>
+          </view>
+        </view>
+
+        <view class="empty-state" wx:if="{{emotionNodes.length === 0}}">
+          <text class="empty-state__emoji">💕</text>
+          <text class="empty-state__text">还没有情感记录哦~</text>
+          <text class="empty-state__hint">点击上方按钮添加你们的美好回忆</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 科技树 -->
+    <view class="tech-tree" wx:if="{{currentTree === 'tech'}}">
+      <view class="tree-visual">
+        <text class="tree-visual__emoji">🌳</text>
+        <text class="tree-visual__label">每一步成长都值得记录</text>
+      </view>
+      <view class="tree-nodes">
+        <view
+          class="tree-node sticker-card {{item.completed ? 'tree-node--completed' : ''}}"
+          wx:for="{{techNodes}}"
+          wx:key="id"
+          bindtap="toggleTreeNode"
+          data-node="{{item}}"
+          data-type="tech">
+          <view class="tree-node__checkbox">
+            <text>{{item.completed ? '✓' : ''}}</text>
+          </view>
+          <view class="tree-node__icon">{{item.icon}}</view>
+          <view class="tree-node__info">
+            <text class="tree-node__title">{{item.title}}</text>
+            <text class="tree-node__desc">{{item.description}}</text>
+            <text class="tree-node__date" wx:if="{{item.completedDate}}">完成于 {{item.completedDate}}</text>
+          </view>
+          <view class="tree-node__points" wx:if="{{!item.completed}}">
+            <text>+{{item.points}}</text>
+          </view>
+          <view class="tree-node__delete" wx:if="{{item.isCustom && !item.completed}}" catchtap="deleteTreeNode" data-id="{{item.id}}" data-type="tech">
+            <text>🗑️</text>
+          </view>
+        </view>
+
+        <view class="empty-state" wx:if="{{techNodes.length === 0}}">
+          <text class="empty-state__emoji">📚</text>
+          <text class="empty-state__text">还没有成长记录哦~</text>
+          <text class="empty-state__hint">点击上方按钮添加你的学习目标</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 添加任务弹窗 -->
+<view class="task-modal" wx:if="{{showTaskModal}}" bindtap="hideTaskModal">
+  <view class="task-modal__content" catchtap="stopPropagation">
+    <view class="task-modal__header">
+      <text class="task-modal__title">添加{{currentTree === 'emotion' ? '情感' : '成长'}}任务</text>
+      <text class="task-modal__close" bindtap="hideTaskModal">✕</text>
+    </view>
+
+    <view class="task-modal__body">
+      <view class="form-item">
+        <text class="form-label">任务内容</text>
+        <input
+          class="form-input"
+          placeholder="{{currentTree === 'emotion' ? '例如：一起去看电影、去游乐园玩...' : '例如：写论文、学习新技能...'}}"
+          value="{{newTask.title}}"
+          bindinput="onTaskTitleInput"
+          maxlength="50"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">描述（可选）</text>
+        <textarea
+          class="form-textarea"
+          placeholder="记录一下细节或计划..."
+          value="{{newTask.description}}"
+          bindinput="onTaskDescInput"
+          maxlength="100"/>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">积分奖励</text>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="设置积分（1-100）"
+          value="{{newTask.points}}"
+          bindinput="onTaskPointsInput"/>
+      </view>
+
+      <view class="form-item" wx:if="{{currentTree === 'emotion'}}">
+        <text class="form-label">选择图标</text>
+        <view class="icon-selector">
+          <view
+            class="icon-option {{newTask.icon === item ? 'icon-option--selected' : ''}}"
+            wx:for="{{emotionIcons}}"
+            wx:key="*this"
+            bindtap="selectIcon"
+            data-icon="{{item}}">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-item" wx:if="{{currentTree === 'tech'}}">
+        <text class="form-label">选择图标</text>
+        <view class="icon-selector">
+          <view
+            class="icon-option {{newTask.icon === item ? 'icon-option--selected' : ''}}"
+            wx:for="{{techIcons}}"
+            wx:key="*this"
+            bindtap="selectIcon"
+            data-icon="{{item}}">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="task-modal__footer">
+      <button class="btn--sticker {{currentTree === 'emotion' ? 'pink' : 'green'}}" bindtap="addTask">
+        <text>确认添加</text>
+      </button>
+    </view>
+  </view>
+</view>

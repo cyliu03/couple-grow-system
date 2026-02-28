@@ -1,0 +1,7 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "噜噜之家",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#FDFBF7",
+  "backgroundTextStyle": "dark"
+}

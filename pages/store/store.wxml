@@ -1,0 +1,78 @@
+<!--pages/store/store.wxml-->
+<view class="store page__bg--texture">
+  <!-- 积分展示 -->
+  <view class="store__header">
+    <view class="points-display sticker-card sticker-card--handdrawn">
+      <text class="points-display__icon">🍊</text>
+      <view class="points-display__info">
+        <text class="points-display__label">当前积分</text>
+        <text class="points-display__number">{{totalPoints}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="store__content">
+    <view class="section-title">
+      <text class="section-title__text">兑换商品</text>
+      <text class="section-title__emoji">🎁</text>
+    </view>
+
+    <view class="product-grid">
+      <view
+        class="product-card sticker-card sticker-card--handdrawn"
+        wx:for="{{products}}"
+        wx:key="id"
+        bindtap="showProductDetail"
+        data-product="{{item}}">
+        <view class="product-card__icon">
+          <text>{{item.icon}}</text>
+        </view>
+        <text class="product-card__name">{{item.name}}</text>
+        <view class="product-card__price">
+          <text class="product-card__points">{{item.points}}</text>
+          <text class="product-card__unit">积分</text>
+        </view>
+        <view class="product-card__action {{item.canRedeem ? '' : 'product-card__action--disabled'}}">
+          <text>{{item.canRedeem ? '兑换' : '积分不足'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的兑换券 -->
+  <view class="store__coupons" wx:if="{{coupons.length > 0}}">
+    <view class="section-title">
+      <text class="section-title__text">我的兑换券</text>
+      <text class="section-title__emoji">🎫</text>
+    </view>
+
+    <coupon-card coupons="{{coupons}}" />
+  </view>
+
+  <!-- 兑换记录 -->
+  <view class="store__records" wx:if="{{redeemRecords.length > 0}}">
+    <view class="section-title">
+      <text class="section-title__text">兑换记录</text>
+      <text class="section-title__emoji">📜</text>
+    </view>
+
+    <view class="record-list">
+      <view
+        class="record-item sticker-card"
+        wx:for="{{redeemRecords}}"
+        wx:key="id">
+        <view class="record-item__left">
+          <text class="record-item__icon">{{item.icon}}</text>
+          <view class="record-item__info">
+            <text class="record-item__name">{{item.name}}</text>
+            <text class="record-item__date">{{item.date}}</text>
+          </view>
+        </view>
+        <view class="record-item__right">
+          <text class="record-item__code">NO.{{item.code}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

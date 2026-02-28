@@ -1,0 +1,170 @@
+/* components/coupon-card/coupon-card.wxss */
+.coupon-card {
+  width: 100%;
+}
+
+/* 券列表 */
+.coupon-item {
+  margin-bottom: var(--space-md);
+}
+
+.coupon-item__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF3D6 100%);
+  border: 3rpx solid #E8D5A8;
+  border-radius: var(--radius-sticker);
+  position: relative;
+}
+
+/* 券的锯齿边缘效果 */
+.coupon-item__content::before,
+.coupon-item__content::after {
+  content: '';
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  background: var(--color-cream-white);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.coupon-item__content::before {
+  left: -15rpx;
+  box-shadow: inset 5rpx 0 5rpx rgba(0, 0, 0, 0.05);
+}
+
+.coupon-item__content::after {
+  right: -15rpx;
+  box-shadow: inset -5rpx 0 5rpx rgba(0, 0, 0, 0.05);
+}
+
+.coupon-item__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.coupon-item__icon {
+  font-size: 64rpx;
+}
+
+.coupon-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.coupon-item__name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-coffee-dark);
+}
+
+.coupon-item__code {
+  font-size: 22rpx;
+  color: #F5A623;
+  font-family: monospace;
+}
+
+.coupon-item__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.coupon-item__status {
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-small);
+  background: var(--color-nature-green);
+  color: white;
+}
+
+.coupon-item__date {
+  font-size: 20rpx;
+  color: var(--color-coffee-light);
+}
+
+.coupon-item__actions {
+  margin-top: var(--space-sm);
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.coupon-item__btn {
+  flex: 1;
+  padding: var(--space-sm);
+  background: var(--color-capybara-brown);
+  color: white;
+  border: none;
+  border-radius: var(--radius-small);
+  font-size: 24rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.empty-state__emoji {
+  display: block;
+  font-size: 80rpx;
+  margin-bottom: var(--space-md);
+  opacity: 0.5;
+}
+
+.empty-state__text {
+  font-size: 24rpx;
+  color: var(--color-coffee-light);
+}
+
+/* 券图片预览 */
+.coupon-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+
+.coupon-preview__header {
+  width: 100%;
+  text-align: right;
+  margin-bottom: var(--space-md);
+}
+
+.coupon-preview__close {
+  font-size: 48rpx;
+  color: white;
+  padding: var(--space-sm);
+}
+
+.coupon-canvas {
+  background: white;
+  border-radius: var(--radius-sticker);
+  margin-bottom: var(--space-lg);
+}
+
+.coupon-preview__actions {
+  display: flex;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.coupon-preview__actions button {
+  flex: 1;
+}
